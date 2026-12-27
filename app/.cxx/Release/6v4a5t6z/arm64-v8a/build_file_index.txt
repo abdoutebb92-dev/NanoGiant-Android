@@ -1,0 +1,16 @@
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-src/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/src/main/cpp/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/common/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/kleidiai/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/src/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/cpp-httplib/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/hash/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/miniaudio/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/nlohmann/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/sheredom/CMakeLists.txt
+/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/wuffs/CMakeLists.txt

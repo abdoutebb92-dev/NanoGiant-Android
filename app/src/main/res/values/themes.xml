@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.NanoGiant" parent="android:Theme.Material.NoActionBar" />
+</resources>

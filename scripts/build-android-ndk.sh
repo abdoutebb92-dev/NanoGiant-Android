@@ -22,6 +22,7 @@ cmake -S "${LLAMA_DIR}" -B "${BUILD_DIR}" -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=android-28 \
+  -DGGML_CPU_ARM_ARCH="armv8.2-a+dotprod+fp16" \
   -DGGML_CPU_KLEIDIAI=ON \
   -DGGML_NATIVE=OFF \
   -DGGML_OPENMP=OFF \

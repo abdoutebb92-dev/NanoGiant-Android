@@ -1,0 +1,765 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "build-llama/ggml/src/libggml-cpu.a"
+		}
+	],
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"ggml_add_backend_library",
+			"ggml_add_cpu_backend_variant_impl",
+			"install",
+			"target_link_libraries",
+			"add_compile_options",
+			"add_compile_definitions",
+			"target_compile_definitions",
+			"target_include_directories",
+			"target_compile_features",
+			"target_sources"
+		],
+		"files" : 
+		[
+			"/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/CMakeLists.txt",
+			"/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/CMakeLists.txt",
+			"CMakeLists.txt",
+			"/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 596,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 27,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 394,
+				"parent" : 2
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 396,
+				"parent" : 2
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 399,
+				"parent" : 2
+			},
+			{
+				"command" : 4,
+				"file" : 1,
+				"line" : 708,
+				"parent" : 1
+			},
+			{
+				"file" : 2
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 13,
+				"parent" : 7
+			},
+			{
+				"file" : 3
+			},
+			{
+				"command" : 5,
+				"file" : 3,
+				"line" : 208,
+				"parent" : 9
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 49,
+				"parent" : 0
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 1,
+				"line" : 710,
+				"parent" : 1
+			},
+			{
+				"command" : 7,
+				"file" : 1,
+				"line" : 630,
+				"parent" : 1
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 148,
+				"parent" : 0
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 142,
+				"parent" : 0
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 400,
+				"parent" : 2
+			},
+			{
+				"command" : 8,
+				"file" : 1,
+				"line" : 62,
+				"parent" : 1
+			},
+			{
+				"command" : 9,
+				"file" : 1,
+				"line" : 61,
+				"parent" : 1
+			},
+			{
+				"command" : 10,
+				"file" : 1,
+				"line" : 721,
+				"parent" : 1
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIC"
+				},
+				{
+					"backtrace" : 8,
+					"fragment" : "-O3"
+				},
+				{
+					"backtrace" : 8,
+					"fragment" : "-march=armv8.2-a+dotprod+fp16"
+				},
+				{
+					"backtrace" : 10,
+					"fragment" : "-Xclang"
+				},
+				{
+					"backtrace" : 10,
+					"fragment" : "-fno-pch-timestamp"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wshadow"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wstrict-prototypes"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wpointer-arith"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wmissing-prototypes"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Werror=implicit-int"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Werror=implicit-function-declaration"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wcast-qual"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wno-unused-function"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wunreachable-code-break"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wunreachable-code-return"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wdouble-promotion"
+				},
+				{
+					"fragment" : "-std=gnu11"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 12,
+					"define" : "GGML_SCHED_MAX_COPIES=4"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "GGML_USE_CPU_KLEIDIAI"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "GGML_USE_CPU_REPACK"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_ERROR_TRAP=0"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_HAS_BUILTIN_ASSUME0=0"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_HAS_BUILTIN_TRAP=0"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_HAS_BUILTIN_UNREACHABLE=1"
+				},
+				{
+					"backtrace" : 15,
+					"define" : "_GNU_SOURCE"
+				},
+				{
+					"backtrace" : 16,
+					"define" : "_XOPEN_SOURCE=600"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 17,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/.."
+				},
+				{
+					"backtrace" : 18,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/."
+				},
+				{
+					"backtrace" : 18,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/../include"
+				},
+				{
+					"backtrace" : 6,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-src"
+				}
+			],
+			"language" : "C",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					19
+				],
+				"standard" : "11"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				6,
+				29
+			],
+			"sysroot" : 
+			{
+				"path" : "/opt/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+			}
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O3 -DNDEBUG  -fPIC"
+				},
+				{
+					"backtrace" : 8,
+					"fragment" : "-O3"
+				},
+				{
+					"backtrace" : 8,
+					"fragment" : "-march=armv8.2-a+dotprod+fp16"
+				},
+				{
+					"backtrace" : 10,
+					"fragment" : "-Xclang"
+				},
+				{
+					"backtrace" : 10,
+					"fragment" : "-fno-pch-timestamp"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wmissing-declarations"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wmissing-noreturn"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wcast-qual"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wno-unused-function"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wunreachable-code-break"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wunreachable-code-return"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wmissing-prototypes"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-Wextra-semi"
+				},
+				{
+					"fragment" : "-std=gnu++17"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 12,
+					"define" : "GGML_SCHED_MAX_COPIES=4"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "GGML_USE_CPU_KLEIDIAI"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "GGML_USE_CPU_REPACK"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_ERROR_TRAP=0"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_HAS_BUILTIN_ASSUME0=0"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_HAS_BUILTIN_TRAP=0"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "KLEIDIAI_HAS_BUILTIN_UNREACHABLE=1"
+				},
+				{
+					"backtrace" : 15,
+					"define" : "_GNU_SOURCE"
+				},
+				{
+					"backtrace" : 16,
+					"define" : "_XOPEN_SOURCE=600"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 17,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/.."
+				},
+				{
+					"backtrace" : 18,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/."
+				},
+				{
+					"backtrace" : 18,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/../include"
+				},
+				{
+					"backtrace" : 6,
+					"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-src"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					19
+				],
+				"standard" : "17"
+			},
+			"sourceIndexes" : 
+			[
+				1,
+				2,
+				4,
+				8,
+				10,
+				12,
+				14,
+				16,
+				21,
+				23,
+				26,
+				28,
+				30,
+				31,
+				32
+			],
+			"sysroot" : 
+			{
+				"path" : "/opt/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+			}
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "ggml-base::@23533c6d68a59d54598d"
+		},
+		{
+			"backtrace" : 6,
+			"id" : "kleidiai::@a6ccdc99b4a586323a4a"
+		}
+	],
+	"id" : "ggml-cpu::@23533c6d68a59d54598d",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 4,
+				"path" : "lib"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "/usr/local"
+		}
+	},
+	"name" : "ggml-cpu",
+	"nameOnDisk" : "libggml-cpu.a",
+	"paths" : 
+	{
+		"build" : "build-llama/ggml/src",
+		"source" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				4,
+				6,
+				8,
+				10,
+				12,
+				14,
+				16,
+				21,
+				23,
+				26,
+				28,
+				29,
+				30,
+				31,
+				32
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				3,
+				5,
+				7,
+				9,
+				11,
+				13,
+				15,
+				17,
+				18,
+				19,
+				20,
+				22,
+				24,
+				25,
+				27,
+				33,
+				34
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 0,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/ggml-cpu.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/ggml-cpu.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/repack.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/repack.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/hbm.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/hbm.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 0,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/quants.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/quants.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/traits.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/traits.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/amx/amx.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/amx/amx.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/amx/mmq.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/amx/mmq.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/tiled/tiled.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/tiled/tiled.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/tiled/tiled-kernel.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/tiled/tiled-kernel.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/ggml-cpu-impl.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/common.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/binary-ops.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/binary-ops.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/unary-ops.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/unary-ops.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/simd-mappings.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/vec.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/vec.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/ops.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/ops.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 0,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/arch/arm/quants.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/arch/arm/repack.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/kleidiai/kleidiai.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"compileGroupIndex" : 1,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/kleidiai/kernels.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/kleidiai/kleidiai.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 20,
+			"path" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/ggml/src/ggml-cpu/kleidiai/kernels.h",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

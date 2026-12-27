@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "build-llama/vendor/nlohmann",
+		"source" : "/home/antigravity/abdoutebb92-dev/NanoGiant-Android/third_party/llama.cpp/vendor/nlohmann"
+	}
+}

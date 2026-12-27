@@ -1,0 +1,34 @@
+                        -H/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/src/main/cpp
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_SYSTEM_VERSION=28
+-DANDROID_PLATFORM=android-28
+-DANDROID_ABI=arm64-v8a
+-DCMAKE_ANDROID_ARCH_ABI=arm64-v8a
+-DANDROID_NDK=/opt/android-sdk/ndk/28.2.13676358
+-DCMAKE_ANDROID_NDK=/opt/android-sdk/ndk/28.2.13676358
+-DCMAKE_TOOLCHAIN_FILE=/opt/android-sdk/ndk/28.2.13676358/build/cmake/android.toolchain.cmake
+-DCMAKE_MAKE_PROGRAM=/opt/android-sdk/cmake/3.22.1/bin/ninja
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/build/intermediates/cxx/Release/6v4a5t6z/obj/arm64-v8a
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/build/intermediates/cxx/Release/6v4a5t6z/obj/arm64-v8a
+-B/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a
+-GNinja
+-DCMAKE_BUILD_TYPE=Release
+-DANDROID_STL=c++_shared
+-DBUILD_SHARED_LIBS=OFF
+-DGGML_NATIVE=OFF
+-DGGML_BACKEND_DL=OFF
+-DGGML_CPU_ALL_VARIANTS=OFF
+-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16
+-DGGML_CPU_KLEIDIAI=ON
+-DGGML_OPENMP=OFF
+-DGGML_LLAMAFILE=OFF
+-DLLAMA_OPENSSL=OFF
+-DLLAMA_BUILD_COMMON=ON
+-DLLAMA_BUILD_TOOLS=OFF
+-DLLAMA_BUILD_EXAMPLES=OFF
+-DLLAMA_BUILD_TESTS=OFF
+-DLLAMA_BUILD_SERVER=OFF
+-DLLAMA_BUILD_APP=OFF
+                        Build command args: []
+                        Version: 2

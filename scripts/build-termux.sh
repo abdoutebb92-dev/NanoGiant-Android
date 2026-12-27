@@ -22,6 +22,7 @@ fi
 
 cmake -S "${LLAMA_DIR}" -B "${BUILD_DIR}" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_CPU_ARM_ARCH="${GGML_CPU_ARM_ARCH:-armv8.2-a+dotprod+fp16}" \
   -DGGML_CPU_KLEIDIAI=ON \
   -DGGML_OPENMP=OFF \
   -DGGML_LLAMAFILE=OFF \

@@ -1,0 +1,2 @@
+-keep class com.nanogiant.android.engine.LlamaEngine { *; }
+-keep class com.nanogiant.android.engine.LlamaEngine$* { *; }

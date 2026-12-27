@@ -1,0 +1,21 @@
+# ninja log v5
+0	28	1798401357169872391	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-mkdir	15c2b3367361ef34
+0	28	1798401357169872391	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-mkdir	15c2b3367361ef34
+28	970	1798401358113966023	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-download	d57a8cee53d09388
+28	970	1798401358113966023	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-download	d57a8cee53d09388
+970	978	1798401358121966816	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-update	df470658e1f8365
+970	978	1798401358121966816	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-update	df470658e1f8365
+978	986	1798401358129967611	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-patch	1adc4c378e3b4e86
+978	986	1798401358129967611	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-patch	1adc4c378e3b4e86
+986	995	1798401358137968403	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-configure	492087b439970c2a
+986	995	1798401358137968403	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-configure	492087b439970c2a
+995	1003	1798401358145969197	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-build	e49f1134eafd6444
+995	1003	1798401358145969197	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-build	e49f1134eafd6444
+1003	1011	1798401358153969992	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-install	99d7955dfb3c53ec
+1003	1011	1798401358153969992	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-install	99d7955dfb3c53ec
+1011	1021	1798401358161970784	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-test	5f677b60cf9432b6
+1011	1021	1798401358161970784	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-test	5f677b60cf9432b6
+1021	1032	1798401358173971975	CMakeFiles/kleidiai-populate-complete	43eb34dbebb2b46b
+1021	1032	1798401358173971975	kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-done	43eb34dbebb2b46b
+1021	1032	1798401358173971975	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate-complete	43eb34dbebb2b46b
+1021	1032	1798401358173971975	/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-done	43eb34dbebb2b46b

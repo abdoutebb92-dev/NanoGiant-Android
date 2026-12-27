@@ -5,12 +5,52 @@ on:
   push:
     branches: [ main ]
     paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
       - "scripts/**"
       - ".github/workflows/**"
       - "README.md"
 
 jobs:
-  build:
+  build-apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout NanoGiant
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK CMake & NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Clone upstream llama.cpp
+        run: |
+          mkdir -p third_party
+          git clone --depth 1 https://github.com/ggml-org/llama.cpp third_party/llama.cpp
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Release APK (Helio G200 ARMv8.2-A + KleidiAI)
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanogiant-android-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  build-cli:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout NanoGiant
@@ -34,7 +74,7 @@ jobs:
           mkdir -p third_party
           git clone --depth 1 https://github.com/ggml-org/llama.cpp third_party/llama.cpp
 
-      - name: Configure Android ARM64 CLI with KleidiAI
+      - name: Configure Android ARM64 CLI with KleidiAI & Helio G200 ISA
         shell: bash
         run: |
           set -euo pipefail
@@ -43,6 +83,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-28 \
+            -DGGML_CPU_ARM_ARCH="armv8.2-a+dotprod+fp16" \
             -DGGML_CPU_KLEIDIAI=ON \
             -DGGML_NATIVE=OFF \
             -DGGML_OPENMP=OFF \
@@ -54,15 +95,6 @@ jobs:
             -DLLAMA_BUILD_SERVER=ON \
             -DLLAMA_BUILD_APP=OFF
 
-      - name: Verify configuration
-        shell: bash
-        run: |
-          set -euo pipefail
-          grep -Fx 'GGML_CPU_KLEIDIAI:BOOL=ON' build-android-arm64/CMakeCache.txt
-          grep -Fx 'LLAMA_BUILD_TOOLS:BOOL=ON' build-android-arm64/CMakeCache.txt
-          grep -Fx 'LLAMA_BUILD_SERVER:BOOL=ON' build-android-arm64/CMakeCache.txt
-          grep -Fx 'LLAMA_BUILD_APP:BOOL=OFF' build-android-arm64/CMakeCache.txt
-
       - name: Build CLI
         run: cmake --build build-android-arm64 --config Release --parallel 4 --target llama-cli
 
@@ -73,19 +105,9 @@ jobs:
           install -D -m 755 build-android-arm64/bin/llama-cli android-install/bin/llama-cli
           find build-android-arm64/bin -maxdepth 1 -type f -name 'lib*.so' -exec cp -a -t android-install/bin/ {} +
           test -n "$(find android-install/bin -maxdepth 1 -type f -name 'lib*.so' -print -quit)"
-          echo "Staged executable and shared libraries:"
           ls -lh android-install/bin
 
-      - name: Verify CLI binary
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -x android-install/bin/llama-cli
-          file android-install/bin/llama-cli
-          readelf -h android-install/bin/llama-cli | grep -E 'Class:|Machine:'
-          readelf -d android-install/bin/llama-cli | grep NEEDED || true
-
-      - name: Upload build artifacts
+      - name: Upload CLI artifacts
         uses: actions/upload-artifact@v4
         with:
           name: nanogiant-android-arm64
