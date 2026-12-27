@@ -56,7 +56,45 @@ jobs:
         run: |
           grep -E '^GGML_CPU_KLEIDIAI:BOOL=ON$' build-android-arm64/CMakeCache.txt
           grep -E '^LLAMA_BUILD_APP:BOOL=OFF$' build-android-arm64/CMakeCache.txt
-          grep -E '^LLAMA_BUILD_SERVER:BOOL=ON build-android-arm64/CMakeCache.txt
+          grep -E '^LLAMA_BUILD_SERVER:BOOL=ON
+
+      - name: Build
+        run: cmake --build build-android-arm64 --config Release --parallel 4
+
+      - name: Install
+        run: cmake --install build-android-arm64 --prefix android-install --config Release
+
+      - name: Verify CLI binary
+        run: |
+          test -x android-install/bin/llama-cli
+          file android-install/bin/llama-cli
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanogiant-android-arm64
+          path: android-install/
+          if-no-files-found: error
+ build-android-arm64/CMakeCache.txt
+
+      - name: Build
+        run: cmake --build build-android-arm64 --config Release --parallel 4
+
+      - name: Install
+        run: cmake --install build-android-arm64 --prefix android-install --config Release
+
+      - name: Verify CLI binary
+        run: |
+          test -x android-install/bin/llama-cli
+          file android-install/bin/llama-cli
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanogiant-android-arm64
+          path: android-install/
+          if-no-files-found: error
+ build-android-arm64/CMakeCache.txt
 
       - name: Build
         run: cmake --build build-android-arm64 --config Release --parallel 4
