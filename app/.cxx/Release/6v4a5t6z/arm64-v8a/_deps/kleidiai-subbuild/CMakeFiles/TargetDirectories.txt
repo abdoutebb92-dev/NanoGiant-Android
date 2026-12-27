@@ -1,3 +1,0 @@
-/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate.dir
-/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/CMakeFiles/edit_cache.dir
-/home/antigravity/abdoutebb92-dev/NanoGiant-Android/app/.cxx/Release/6v4a5t6z/arm64-v8a/_deps/kleidiai-subbuild/CMakeFiles/rebuild_cache.dir

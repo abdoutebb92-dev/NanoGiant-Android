@@ -10,3 +10,4 @@ models/
 .gradle/
 .idea/
 local.properties
+.cxx/
