@@ -18,20 +18,20 @@ if [ ! -d "${LLAMA_DIR}/.git" ]; then
   git clone --depth 1 https://github.com/ggml-org/llama.cpp "${LLAMA_DIR}"
 fi
 
-cmake -S "${LLAMA_DIR}" -B "${BUILD_DIR}" -G Ninja \\
-  -DCMAKE_BUILD_TYPE=Release \\
-  -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}/build/cmake/android.toolchain.cmake" \\
-  -DANDROID_ABI=arm64-v8a \\
-  -DANDROID_PLATFORM=android-28 \\
-  -DGGML_CPU_KLEIDIAI=ON \\
-  -DGGML_NATIVE=OFF \\
-  -DGGML_OPENMP=OFF \\
-  -DGGML_LLAMAFILE=OFF \\
-  -DLLAMA_OPENSSL=OFF \\
-  -DLLAMA_BUILD_TESTS=OFF \\
-  -DLLAMA_BUILD_TOOLS=OFF \\
-  -DLLAMA_BUILD_EXAMPLES=ON \\
-  -DLLAMA_BUILD_SERVER=OFF \\
+cmake -S "${LLAMA_DIR}" -B "${BUILD_DIR}" -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}/build/cmake/android.toolchain.cmake" \
+  -DANDROID_ABI=arm64-v8a \
+  -DANDROID_PLATFORM=android-28 \
+  -DGGML_CPU_KLEIDIAI=ON \
+  -DGGML_NATIVE=OFF \
+  -DGGML_OPENMP=OFF \
+  -DGGML_LLAMAFILE=OFF \
+  -DLLAMA_OPENSSL=OFF \
+  -DLLAMA_BUILD_TESTS=OFF \
+  -DLLAMA_BUILD_TOOLS=OFF \
+  -DLLAMA_BUILD_EXAMPLES=ON \
+  -DLLAMA_BUILD_SERVER=OFF \
   -DLLAMA_BUILD_APP=OFF
 
 cmake --build "${BUILD_DIR}" --config Release --parallel "${BUILD_JOBS:-4}"
