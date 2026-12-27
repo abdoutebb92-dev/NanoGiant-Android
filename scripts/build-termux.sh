@@ -33,11 +33,13 @@ cmake -S "${LLAMA_DIR}" -B "${BUILD_DIR}" -G Ninja \
   -DLLAMA_BUILD_SERVER=ON \
   -DLLAMA_BUILD_APP=OFF
 
-cmake --build "${BUILD_DIR}" --parallel "${BUILD_JOBS:-4}"
-cmake --install "${BUILD_DIR}" --prefix "${INSTALL_DIR}"
+cmake --build "${BUILD_DIR}" --parallel "${BUILD_JOBS:-4}" --target llama-cli
 
+rm -rf "${INSTALL_DIR}"
+install -D -m 755 "${BUILD_DIR}/bin/llama-cli" "${INSTALL_DIR}/bin/llama-cli"
+find "${BUILD_DIR}/bin" -maxdepth 1 -type f -name 'lib*.so' -exec cp -a -t "${INSTALL_DIR}/bin/" {} +
+test -n "$(find "${INSTALL_DIR}/bin" -maxdepth 1 -type f -name 'lib*.so' -print -quit)"
 test -x "${INSTALL_DIR}/bin/llama-cli"
 
-echo
-echo "Termux CLI build completed: ${INSTALL_DIR}"
-grep -E '^GGML_CPU_KLEIDIAI:' "${BUILD_DIR}/CMakeCache.txt" || true
+echo "Termux CLI staged at: ${INSTALL_DIR}"
+file "${INSTALL_DIR}/bin/llama-cli"
