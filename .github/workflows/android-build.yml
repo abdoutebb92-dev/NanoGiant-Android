@@ -38,20 +38,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cmake -S third_party/llama.cpp -B build-android-arm64 -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}/build/cmake/android.toolchain.cmake" \
-            -DANDROID_ABI=arm64-v8a \
-            -DANDROID_PLATFORM=android-28 \
-            -DGGML_CPU_KLEIDIAI=ON \
-            -DGGML_NATIVE=OFF \
-            -DGGML_OPENMP=OFF \
-            -DGGML_LLAMAFILE=OFF \
-            -DLLAMA_OPENSSL=OFF \
-            -DLLAMA_BUILD_TESTS=OFF \
-            -DLLAMA_BUILD_TOOLS=ON \
-            -DLLAMA_BUILD_EXAMPLES=OFF \
-            -DLLAMA_BUILD_SERVER=ON \
+          cmake -S third_party/llama.cpp -B build-android-arm64 -G Ninja \\
+            -DCMAKE_BUILD_TYPE=Release \\
+            -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}/build/cmake/android.toolchain.cmake" \\
+            -DANDROID_ABI=arm64-v8a \\
+            -DANDROID_PLATFORM=android-28 \\
+            -DGGML_CPU_KLEIDIAI=ON \\
+            -DGGML_NATIVE=OFF \\
+            -DGGML_OPENMP=OFF \\
+            -DGGML_LLAMAFILE=OFF \\
+            -DLLAMA_OPENSSL=OFF \\
+            -DLLAMA_BUILD_TESTS=OFF \\
+            -DLLAMA_BUILD_TOOLS=ON \\
+            -DLLAMA_BUILD_EXAMPLES=OFF \\
+            -DLLAMA_BUILD_SERVER=ON \\
             -DLLAMA_BUILD_APP=OFF
 
       - name: Verify configuration
@@ -66,14 +66,24 @@ jobs:
       - name: Build CLI
         run: cmake --build build-android-arm64 --config Release --parallel 4 --target llama-cli
 
-      - name: Install
-        run: cmake --install build-android-arm64 --prefix android-install --config Release
+      - name: Stage CLI and runtime libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -D -m 755 build-android-arm64/bin/llama-cli android-install/bin/llama-cli
+          find build-android-arm64/bin -maxdepth 1 -type f -name 'lib*.so' -exec cp -a -t android-install/bin/ {} +
+          test -n "$(find android-install/bin -maxdepth 1 -type f -name 'lib*.so' -print -quit)"
+          echo "Staged executable and shared libraries:"
+          ls -lh android-install/bin
 
       - name: Verify CLI binary
+        shell: bash
         run: |
           set -euo pipefail
           test -x android-install/bin/llama-cli
           file android-install/bin/llama-cli
+          readelf -h android-install/bin/llama-cli | grep -E 'Class:|Machine:'
+          readelf -d android-install/bin/llama-cli | grep NEEDED || true
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
