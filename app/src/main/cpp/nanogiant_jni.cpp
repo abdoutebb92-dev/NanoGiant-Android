@@ -1,6 +1,5 @@
 #include <android/log.h>
 #include <jni.h>
-#include <sched.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -16,6 +15,7 @@
 
 #include "chat.h"
 #include "common.h"
+#include "ggml-cpu.h"
 #include "llama.h"
 #include "sampling.h"
 
@@ -33,6 +33,8 @@ constexpr int OVERFLOW_HEADROOM = 8;
 std::mutex g_engine_mutex;
 llama_model * g_model = nullptr;
 llama_context * g_context = nullptr;
+ggml_threadpool_t g_tp_decode = nullptr;
+ggml_threadpool_t g_tp_batch = nullptr;
 common_batch g_batch;
 common_chat_templates_ptr g_chat_templates;
 common_sampler * g_sampler = nullptr;
@@ -98,27 +100,38 @@ CpuTopology detect_cpu_topology() {
     return topo;
 }
 
-void apply_cpu_affinity(bool big_cores_only) {
-    cpu_set_t cpuset;
-    CPU_ZERO(&cpuset);
-
+void create_threadpools(
+    int n_threads_decode,
+    int n_threads_batch,
+    bool big_core_affinity,
+    ggml_threadpool_t & out_decode,
+    ggml_threadpool_t & out_batch
+) {
     CpuTopology topo = detect_cpu_topology();
-    if (big_cores_only && !topo.big_cores.empty()) {
+
+    // Decode threadpool: pinned to Cortex-A76 big cores with polling=50 and HIGH priority
+    // to eliminate inter-layer wakeup latency and schedutil frequency drops.
+    struct ggml_threadpool_params tp_decode_params = ggml_threadpool_params_default(std::max(1, n_threads_decode));
+    tp_decode_params.prio = GGML_SCHED_PRIO_HIGH;
+    tp_decode_params.poll = 50;
+    if (big_core_affinity && !topo.big_cores.empty()) {
         for (int cpu : topo.big_cores) {
-            CPU_SET(cpu, &cpuset);
+            if (cpu >= 0 && cpu < GGML_MAX_N_THREADS) {
+                tp_decode_params.cpumask[cpu] = true;
+            }
         }
-        if (sched_setaffinity(0, sizeof(cpu_set_t), &cpuset) == 0) {
-            LOGI("Pinned inference thread to %zu big core(s) (top freq: %ld kHz)",
-                 topo.big_cores.size(), topo.top_freq_khz);
-        } else {
-            LOGW("Failed to pin to big cores; falling back to all cores");
-        }
-    } else {
-        for (int cpu = 0; cpu < topo.total_cores; ++cpu) {
-            CPU_SET(cpu, &cpuset);
-        }
-        sched_setaffinity(0, sizeof(cpu_set_t), &cpuset);
+        tp_decode_params.strict_cpu = true;
+        LOGI("Decode threadpool: %d thread(s) pinned to %zu big core(s) (poll=50, prio=HIGH)",
+             tp_decode_params.n_threads, topo.big_cores.size());
     }
+
+    // Batch/Prefill threadpool: uses all available cores for compute-bound prompt processing.
+    struct ggml_threadpool_params tp_batch_params = ggml_threadpool_params_default(std::max(1, n_threads_batch));
+    tp_batch_params.prio = GGML_SCHED_PRIO_HIGH;
+    tp_batch_params.poll = 50;
+
+    out_decode = ggml_threadpool_new(&tp_decode_params);
+    out_batch = ggml_threadpool_new(&tp_batch_params);
 }
 
 bool is_valid_utf8(const char * string) {
@@ -221,8 +234,17 @@ void free_context_locked() {
     g_chat_templates.reset();
     g_batch = common_batch();
     if (g_context) {
+        llama_detach_threadpool(g_context);
         llama_free(g_context);
         g_context = nullptr;
+    }
+    if (g_tp_decode) {
+        ggml_threadpool_free(g_tp_decode);
+        g_tp_decode = nullptr;
+    }
+    if (g_tp_batch) {
+        ggml_threadpool_free(g_tp_batch);
+        g_tp_batch = nullptr;
     }
 }
 
@@ -243,7 +265,7 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativeInit(JNIEnv * /*env*/, jobje
     std::lock_guard<std::mutex> lock(g_engine_mutex);
     llama_log_set(android_log_callback, nullptr);
     llama_backend_init();
-    LOGI("NanoGiant llama.cpp backend initialized (ARMv8.2-A + dotprod + fp16 + KleidiAI)");
+    LOGI("NanoGiant llama.cpp backend initialized (ARMv8.2-A + dotprod + fp16 + KleidiAI + ThinLTO)");
 }
 
 JNIEXPORT jint JNICALL
@@ -290,8 +312,6 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativePrepareContext(
     reset_long_term_states(false);
     reset_short_term_states();
 
-    apply_cpu_affinity(big_core_affinity == JNI_TRUE);
-
     g_n_ctx = std::max(512, static_cast<int>(n_ctx));
 
     llama_context_params cparams = llama_context_default_params();
@@ -314,6 +334,15 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativePrepareContext(
         LOGE("llama_init_from_model failed");
         return 2;
     }
+
+    create_threadpools(
+        cparams.n_threads,
+        cparams.n_threads_batch,
+        big_core_affinity == JNI_TRUE,
+        g_tp_decode,
+        g_tp_batch
+    );
+    llama_attach_threadpool(g_context, g_tp_decode, g_tp_batch);
 
     g_batch = common_batch(g_context);
     g_chat_templates = common_chat_templates_init(g_model, "");
@@ -491,8 +520,6 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativeBenchModel(
         return env->NewStringUTF("Model not loaded.");
     }
 
-    apply_cpu_affinity(big_core_affinity == JNI_TRUE);
-
     llama_context_params cparams = llama_context_default_params();
     cparams.n_ctx = std::max(512, static_cast<int>(pp) + static_cast<int>(tg) + 16);
     cparams.n_batch = BATCH_SIZE;
@@ -507,6 +534,11 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativeBenchModel(
     if (!ctx) {
         return env->NewStringUTF("Failed to create benchmark context.");
     }
+
+    ggml_threadpool_t tp_dec = nullptr;
+    ggml_threadpool_t tp_bat = nullptr;
+    create_threadpools(cparams.n_threads, cparams.n_threads_batch, big_core_affinity == JNI_TRUE, tp_dec, tp_bat);
+    llama_attach_threadpool(ctx, tp_dec, tp_bat);
 
     common_batch batch(ctx);
     for (int i = 0; i < pp; ++i) {
@@ -528,7 +560,10 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativeBenchModel(
     }
     const int64_t t_tg1 = ggml_time_us();
 
+    llama_detach_threadpool(ctx);
     llama_free(ctx);
+    ggml_threadpool_free(tp_dec);
+    ggml_threadpool_free(tp_bat);
 
     const double pp_tps = static_cast<double>(pp) / std::max(1e-6, (t_pp1 - t_pp0) / 1e6);
     const double tg_tps = static_cast<double>(tg) / std::max(1e-6, (t_tg1 - t_tg0) / 1e6);
@@ -539,8 +574,8 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativeBenchModel(
     std::ostringstream ss;
     ss << std::fixed << std::setprecision(2);
     ss << "Model: " << desc << "\n"
-       << "Threads: decode=" << cparams.n_threads << ", batch=" << cparams.n_threads_batch
-       << " | Big-Core Affinity: " << (big_core_affinity ? "ON" : "OFF") << "\n"
+       << "Threads: decode=" << cparams.n_threads << " (A76), batch=" << cparams.n_threads_batch
+       << " | Poll=50 | Big-Core: " << (big_core_affinity ? "ON" : "OFF") << "\n"
        << "Prompt Processing (pp" << pp << "): " << pp_tps << " tok/s\n"
        << "Token Generation (tg" << tg << "): " << tg_tps << " tok/s";
     return env->NewStringUTF(ss.str().c_str());
@@ -555,7 +590,7 @@ Java_com_nanogiant_android_engine_LlamaEngine_nativeGetHardwareInfo(JNIEnv * env
     if (topo.top_freq_khz > 0) {
         ss << " (" << (topo.top_freq_khz / 1000) << " MHz)";
     }
-    ss << "\nISA: ARMv8.2-A + dotprod + fp16 + KleidiAI";
+    ss << "\nISA: ARMv8.2-A + dotprod + fp16 + KleidiAI + ThinLTO";
     return env->NewStringUTF(ss.str().c_str());
 }
 

@@ -178,24 +178,35 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 currentSystemPromptSent = true
             }
 
+            val promptForEngine = if (_uiState.value.config.disableThinking) {
+                "$text /no_think"
+            } else {
+                text
+            }
+
             val buffer = StringBuilder()
-            engine.generateResponse(text, _uiState.value.config.maxTokens).collect { event ->
+            var lastUiEmitMs = 0L
+            engine.generateResponse(promptForEngine, _uiState.value.config.maxTokens).collect { event ->
                 when (event) {
                     is TokenEvent.Token -> {
                         buffer.append(event.text)
-                        val currentText = buffer.toString()
-                        _uiState.update { state ->
-                            state.copy(
-                                stats = event.stats,
-                                messages = state.messages.map { msg ->
-                                    if (msg.id == assistantMsgId) {
-                                        msg.copy(
-                                            text = currentText,
-                                            speedTokPerSec = event.stats.tgTokPerSec
-                                        )
-                                    } else msg
-                                }
-                            )
+                        val nowMs = android.os.SystemClock.elapsedRealtime()
+                        if (nowMs - lastUiEmitMs >= 50L) {
+                            lastUiEmitMs = nowMs
+                            val currentText = buffer.toString()
+                            _uiState.update { state ->
+                                state.copy(
+                                    stats = event.stats,
+                                    messages = state.messages.map { msg ->
+                                        if (msg.id == assistantMsgId) {
+                                            msg.copy(
+                                                text = currentText,
+                                                speedTokPerSec = event.stats.tgTokPerSec
+                                            )
+                                        } else msg
+                                    }
+                                )
+                            }
                         }
                     }
                     is TokenEvent.Done -> {

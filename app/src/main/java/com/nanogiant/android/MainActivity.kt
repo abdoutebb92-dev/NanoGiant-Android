@@ -52,6 +52,9 @@ class MainActivity : ComponentActivity() {
                             )
                         )
                     },
+                    onToggleDisableThinking = { disable ->
+                        vm.updateConfig(state.config.copy(disableThinking = disable))
+                    },
                     onRunBenchmark = { vm.runBenchmark() },
                     onDismissBenchmark = { vm.dismissBenchmark() },
                     onDismissError = { vm.dismissError() }

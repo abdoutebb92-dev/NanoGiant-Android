@@ -20,9 +20,9 @@ enum class PerformancePreset(
 ) {
     HELIO_G200_TURBO(
         label = "Helio G200 Turbo",
-        subtitle = "2 Big Cores (A76) • Q8 KV • FlashAttn",
+        subtitle = "2 Big Cores (A76) Decode • 6-Thread Prefill • Poll=50",
         decodeThreads = 2,
-        batchThreads = 4,
+        batchThreads = 6,
         contextSize = 2048,
         flashAttn = true,
         kvQ8 = true,
@@ -42,7 +42,7 @@ enum class PerformancePreset(
         label = "Long Context (4K)",
         subtitle = "2 Big Cores • 4096 ctx • Q8 KV",
         decodeThreads = 2,
-        batchThreads = 4,
+        batchThreads = 6,
         contextSize = 4096,
         flashAttn = true,
         kvQ8 = true,
@@ -57,6 +57,7 @@ data class EngineConfig(
     val flashAttn: Boolean = PerformancePreset.HELIO_G200_TURBO.flashAttn,
     val kvQ8: Boolean = PerformancePreset.HELIO_G200_TURBO.kvQ8,
     val bigCoreAffinity: Boolean = PerformancePreset.HELIO_G200_TURBO.bigCoreAffinity,
+    val disableThinking: Boolean = true,
     val temperature: Float = 0.6f,
     val topK: Int = 40,
     val topP: Float = 0.9f,

@@ -8,9 +8,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Helio G200 (2x Cortex-A76 + 6x Cortex-A55, ARMv8.2-A) flags:
-# Enable dotprod + fp16 vector instructions and O3 optimization.
+# Enable dotprod + fp16 vector instructions, fast FP contraction, and ThinLTO.
 if(ANDROID_ABI STREQUAL "arm64-v8a")
-    add_compile_options(-O3 -march=armv8.2-a+dotprod+fp16)
+    add_compile_options(-O3 -march=armv8.2-a+dotprod+fp16 -ffp-contract=fast -fomit-frame-pointer -flto=thin)
+    add_link_options(-flto=thin)
 endif()
 
 set(LLAMA_SRC "${CMAKE_CURRENT_LIST_DIR}/../../../../third_party/llama.cpp")

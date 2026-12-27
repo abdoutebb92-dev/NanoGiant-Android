@@ -81,6 +81,7 @@ fun MainScreen(
     onSelectPreset: (PerformancePreset) -> Unit,
     onUpdateThreads: (decode: Int, batch: Int) -> Unit,
     onUpdateFlags: (bigCore: Boolean, kvQ8: Boolean, flashAttn: Boolean) -> Unit,
+    onToggleDisableThinking: (Boolean) -> Unit,
     onRunBenchmark: () -> Unit,
     onDismissBenchmark: () -> Unit,
     onDismissError: () -> Unit
@@ -252,6 +253,7 @@ fun MainScreen(
                 onSelectPreset = onSelectPreset,
                 onUpdateThreads = onUpdateThreads,
                 onUpdateFlags = onUpdateFlags,
+                onToggleDisableThinking = onToggleDisableThinking,
                 onRunBenchmark = {
                     showTuningSheet = false
                     onRunBenchmark()
@@ -495,6 +497,7 @@ private fun HelioTuningSheet(
     onSelectPreset: (PerformancePreset) -> Unit,
     onUpdateThreads: (decode: Int, batch: Int) -> Unit,
     onUpdateFlags: (bigCore: Boolean, kvQ8: Boolean, flashAttn: Boolean) -> Unit,
+    onToggleDisableThinking: (Boolean) -> Unit,
     onRunBenchmark: () -> Unit
 ) {
     Column(
@@ -580,6 +583,13 @@ private fun HelioTuningSheet(
             onCheckedChange = {
                 onUpdateFlags(state.config.bigCoreAffinity, state.config.kvQ8, it)
             }
+        )
+
+        ToggleRow(
+            title = "إجابة سريعة (تعطيل <think>)",
+            subtitle = "إضافة /no_think لتسريع الرد في نماذج Qwen3",
+            checked = state.config.disableThinking,
+            onCheckedChange = onToggleDisableThinking
         )
 
         if (state.activeModel != null) {
